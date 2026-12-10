@@ -906,6 +906,12 @@ sources:
     title_status: verified
     metadata_url: https://github.com/automl/SMAC3
     description: "SMAC3: A Versatile Bayesian Optimization Package for Hyperparameter Optimization"
+  - url: https://github.com/avivsinai/llama.cpp
+    title: avivsinai/llama.cpp
+    kind: repository
+    title_status: verified
+    metadata_url: https://github.com/avivsinai/llama.cpp
+    description: "llama.cpp fork with pre-Turing (Maxwell sm_52) CUDA kernels, sparse Flash Attention, inline-PTX dp4a, WPR MMVQ, and multi-GPU P2P AllReduce"
   - url: https://github.com/badlogic/pi-mono
     title: earendil-works/pi
     kind: repository

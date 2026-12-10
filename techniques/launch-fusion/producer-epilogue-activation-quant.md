@@ -18,6 +18,7 @@ hardware:
   - RTX 5090 (sm_120a)
   - V100-SXM2-32GB (sm_70)
   - AMD Instinct MI325X (gfx942)
+  - "GTX TITAN X (Maxwell, sm_52)"
 hardware_features:
   - warp shuffles for the block absmax (__shfl_xor_sync / warp_max)
   - dp4a and INT8 mma.sync consumers (Q8_0)
@@ -82,6 +83,12 @@ projects:
     result: "RTX 3090, Qwen3.8-Flash-Next: HC site fused with its quantize slower at every T (T=1 26.7
       vs 25.9 us per site, T=5 49.5 vs 44.2); only tied on RTX 5090; differed from unfused by 2e-7
       (breaks exact mode); dropped for write_read + quantize"
+  - project: "other:sm52-llama-cpp"
+    status: adopted
+    date: 2026-12-06
+    result: "4x GTX TITAN X (sm_52), Qwen4-35B-A3B UD-Q4_K_XL: fusing 7-line warp Q8_1 quantize
+      into dsv4_hc_pre_f32 compiled at REG:32 STACK:0 with 0 byte diffs across 1,152 floats (6/6
+      cache hits, 0 misses), eliminating first-consumer quantize_row_q8_1_cuda launches"
 lineage:
   origin: "A common fusion with several independent origins in our projects. pocket-engine
     (2026-10-12), dsx AMD (2026-10-18) and volta (2026-10-23) built it with no outside source cited

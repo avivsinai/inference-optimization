@@ -17,6 +17,7 @@ hardware:
   - RTX 5080 + RTX 3090
   - 2x-4x RTX 3090
   - various AMD/Intel pairs (Strata)
+  - "3x-4x GTX TITAN X (Maxwell, sm_52) over dual-PLX PCIe 3.0 x16 (P2P OK)"
 hardware_features:
   - mapped write-combined host memory handoff
   - cuStreamWaitValue32 / cuStreamWriteValue32
@@ -51,6 +52,15 @@ projects:
     result: "2x RTX 3090 x16+x4: K=31 114-119 tok/s decode, K=27 130-136; 2x 2080 Ti on an AVX2 Xeon:
       decode 35.2 -> 51.0 tok/s with a plain split; alesha-pro 4x3090: second card +31-38% decode,
       cards 3-4 add only prefill, expert-helper cards -25-30%"
+  - project: "other:sm52-llama-cpp"
+    status: adopted
+    date: 2026-12-06
+    result: "4x GTX TITAN X (sm_52, dual-PLX PCIe 3.0 x16 P2P OK): on 40-layer hybrid GDN+MoE
+      Qwen4-35B-A3B, -sm layer (248.6 pp512 / 38.46 tg128 raw; 54.5 tok/s w/ MTP) decisively beat
+      -sm tensor (216.80 pp512 / 23.72 tg128) due to PCIe 3.0 AllReduce latency; conversely on
+      dense 27B-31B models (Gemma-4-31B, Qwen3.8-27B, Muse-Glimmer-30B) 3-GPU -sm tensor with
+      2-tier Hybrid Posted-Write/Event-DMA P2P AllReduce (28.5 us F32 / 21.7 us F16 at 63 KiB)
+      beat -sm layer 1.91x-2.13x"
 lineage:
   origin: Pipeline (layer) parallelism is a long-standing general technique (GPipe/Megatron-style
     layer partitioning). The q4x PP2 mode and the M=1 vs verify topology analysis are original to
